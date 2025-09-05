@@ -1,0 +1,61 @@
+COLUMNS:
+  CounterpartyGroup:
+    - CounterpartyId
+    - CounterpartyGroupName
+
+  UserGroup:
+    - UserId
+    - UserProfileName
+
+  FX_SPOT_DATA:
+    - PortfolioId
+    - DealId
+    - Version
+    - DealHitId
+    - CommittedBy
+    - CommitDate
+    - TradeDate
+    - TradeType
+    - Trader
+    - Status
+    - Color
+    - DealCategoryId
+    - Counterparty1Id
+    - Counterparty2Id
+    - Reference
+    - Tag
+    - TradingData
+    - DealLegId
+    - BuySell
+    - Sett
+    - ForSettlement
+    - DomSettlement
+    - ForNotional
+    - Notional
+    - FxRate
+    - BaseSet
+    - BaseFxRate
+
+CLEANED_SCHEMA:
+  required:
+    Counterparty2Id: int
+    TradeDate: date
+    Notional: float
+    pl: float
+    margin: float
+
+FEATURES_SCHEMA:
+  required:
+    Counterparty2Id: int
+    TotalVolume: float
+    WinRate: float
+    Recency: int
+    Frequency: int
+    TraderCo: int
+    ProfitFactor: float
+
+LABELS_SCHEMA:
+  required:
+    Counterparty2Id: int
+    Cluster: int
+    ClusterLabel: str

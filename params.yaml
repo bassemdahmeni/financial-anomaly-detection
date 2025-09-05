@@ -1,0 +1,29 @@
+dict: p
+
+kmeans:
+  max_k: 12
+  chosen_k: 4
+  n_init: 10
+  max_iter: 1000
+  random_state: 42
+  robust_trials: 10
+
+timeseries:
+  window_size: 30
+  min_dates: 30
+  lstm:
+    seq_len: 30
+    n_features: 1
+    hidden_dim: 96
+    latent_dim: 48
+    lr: 0.001
+    batch_size: 128
+    epochs: 260
+    grad_clip: 1.0
+
+weights:
+  global_error_pl: 0.7
+  global_error_margin: 0.3
+
+seq_cluster:
+  n_clusters: 3

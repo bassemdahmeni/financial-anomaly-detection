@@ -1,0 +1,128 @@
+artifacts_root: artifacts
+
+data_ingestion:
+  root_dir: artifacts/data_ingestion
+  local_data_file: data/StageADS.zip
+  unzip_dir: artifacts/data_ingestion/unzipped_data
+
+data_validation:
+  root_dir: artifacts/data_validation
+  raw_txt_dir: artifacts/data_ingestion/unzipped_data
+  parsed_csv_dir: artifacts/data_validation/parsed_csvs
+  status_file: artifacts/data_validation/status.txt
+
+#data_transformation:
+  #root_dir: artifacts/data_transformation
+  #data_path: artifacts/data_ingestion/parsed_csvs/FX_SPOT_DATA.csv
+
+data_transformation:
+  root_dir: artifacts/data_transformation
+  data_path: artifacts/data_validation/parsed_csvs/FX_SPOT_DATA.csv
+  clean_file: cleaned_spot.csv
+  feature_file: features_spot.csv
+  visualization_dir: artifacts/data_transformation/visuals
+  json_column: TradingData
+  date_column: TradeDate
+  id_column: Counterparty2Id
+  pnl_column: pl
+  notional_column: Notional
+  trader_column: Trader
+  drop_columns:
+    - ForSettlement
+    - Version
+    - CommitDate
+    - TradeType
+    - (No column name)
+    - Status
+    - Color
+    - Status.1
+    - Counterparty1Id
+    - DealCategoryId
+    - Reference
+    - Tag
+    - BaseSet
+    - BaseFxRate
+    - options
+    - marginEvent.date
+    - marginEvent.data.ratio
+    - DealId
+    - DealHitId
+    - PortfolioId
+    - CommittedBy
+    - fixedBasis
+    - receiveBaseRate
+    - baseFxRef
+    - receiveBaseNotional
+    - mktPayBaseSpot
+    - mktReceiveBaseSpot
+    - payBaseRate
+    - receiveBaseFxSet
+    - mktPayBaseRate
+    - payBaseFxSet
+    - mktReceiveBaseRate
+    - payNotional
+    - receivePl
+    - payPl
+    - mktSpot
+    - ForNotional
+    - lineUse
+    - newLineUse
+    - lineCcy
+    - fixedMargin
+    - DealLegId
+    - DomSettlement
+    - marginEvent.subject
+    - marginEvent.category
+    - marginEvent.message
+    - marginEvent.expiry
+    - receiveNotional
+    - marginEvent.severity
+
+# Future blocks (referenced by ConfigurationManager additions)
+clustering:
+  outputs:
+    full_labels_csv: artifacts/clustering/full_clustering.csv
+    plots_dir: artifacts/clustering/plots
+  scaler: standard
+  kmeans:
+    max_k: 12
+    n_init: 10
+    max_iter: 1000
+    random_state: 42
+    robust_trials: 10
+  chosen_k: 4
+  label_map:
+    minus1: D
+    minus2: E
+    minus3: E
+    minus4: F
+
+timeseries:
+  clusters: [B, C, D, E, F]
+  window_size: 30
+  min_dates: 30
+  outputs:
+    sequences_dir: artifacts/timeseries/sequences
+    models_dir: artifacts/timeseries/models
+    plots_dir: artifacts/timeseries/plots
+  lstm:
+    seq_len: 30
+    n_features: 1
+    hidden_dim: 96
+    latent_dim: 48
+    lr: 0.001
+    batch_size: 128
+    epochs: 260
+    grad_clip: 1.0
+  global_error:
+    weight_pl: 0.7
+    weight_margin: 0.3
+  seq_cluster:
+    n_clusters: 3
+
+viz:
+  enable: true
+  save_format: png
+
+
+
